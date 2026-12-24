@@ -1,231 +1,150 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" style="--ground:#ad8958;--ink:#1b0e06">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Latentiq Studio is a creative technology studio specializing in cinematic AI, ComfyUI pipeline architecture, LoRA training, and custom AI tooling for enterprise production.">
-    <meta name="keywords" content="cinematic AI, ComfyUI, LoRA training, AI pipeline architecture, creative technology studio, custom AI tooling, enterprise AI, AI Filmmaker, AI Artist, AI Film Studio, AI cinematographer">
-    <meta name="theme-color" content="#0a0a0c">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://unpkg.com">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-    <link rel="dns-prefetch" href="https://unpkg.com">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="Latentiq Studio">
-    <meta property="og:title" content="Latentiq Studio | Creative Technology Studio">
-    <meta property="og:description" content="Cinematic AI and ComfyUI production pipelines built for high-fidelity enterprise experiences. Discover Latentiq Studio's adaptive AI strategy and custom tooling.">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Latentiq Studio | Creative Technology Studio">
-    <meta name="twitter:description" content="Cinematic AI and ComfyUI production pipelines built for high-fidelity enterprise experiences.">
-    <title>Latentiq Studio | Creative Technology Studio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Latentiq Studio",
-            "description": "Cinematic AI and ComfyUI production pipelines built for high-fidelity enterprise experiences."
-        }
-    </script>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'GA_MEASUREMENT_ID');
-    </script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        mono: ['Space Grotesk', 'monospace'],
-                    },
-                    colors: {
-                        dark: '#0a0a0c',
-                        surface: 'rgba(255, 255, 255, 0.03)',
-                        brand: '#FF4AB2', 
-                    },
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latentiq Studio | AI video ads</title>
+<meta name="description" content="Latentiq is a studio for AI video ads. See a 15 second spec ad rebuilt as a live 3D point cloud, and how a job runs from brief to master.">
+<link rel="canonical" href="https://latentiq.co.uk/">
+<meta name="theme-color" content="#ad8958">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Latentiq Studio">
+<meta property="og:title" content="Latentiq Studio | AI video ads">
+<meta property="og:description" content="Latentiq is a studio for AI video ads. See a 15 second spec ad rebuilt as a live 3D point cloud, and how a job runs from brief to master.">
+<meta property="og:url" content="https://latentiq.co.uk/">
+<meta property="og:image" content="https://latentiq.co.uk/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>if((navigator.gpu||window.WebGL2RenderingContext)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gl')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Latentiq Studio","url":"https://latentiq.co.uk/","email":"emile@latentiq.co.uk","description":"A studio for AI video ads.","sameAs":["https://www.linkedin.com/company/121553961","https://vimeo.com/1185087327"]}
+</script>
 </head>
-<body class="antialiased relative selection:bg-brand selection:text-white">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="points" aria-hidden="true"></canvas>
+<header class="site">
+  <a class="name" href="#main">Latentiq</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#reel">Reel</a>
+    <a href="3D2AI.html">3D2AI</a>
+    <a class="button" href="contact.html">Start a project</a>
+  </nav>
+</header>
+<main id="main">
 
-    <div class="bg-mesh"></div>
-    <div class="dot-grid-overlay"></div>
-
-
-    <div class="nav-fixed visible" id="main-nav">
-        <nav class="glass-panel rounded-full py-2 shadow-2xl">
-            <div class="nav-scroll-container" id="nav-scroll">
-                <a href="#home" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">Showreel</a>
-                <a href="#comfy-workflow" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">Architecture</a>
-                <a href="#lora" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">Training</a>
-                <a href="#tools" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">Custom Nodes</a>
-                <a href="3D2AI.html" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">3D2AI</a>
-                <a href="#about" class="nav-item px-4 py-2 rounded-full text-white/50 text-sm font-mono">About</a>
-            </div>
-        </nav>
+<section class="hero" data-band style="--ground:#ad8958;--ink:#1b0e06">
+  <div data-plate="hero"><img src="assets/stills/pour.webp" alt="Oat milk pouring into a glass of iced cold brew" width="960" height="540"></div>
+  <div>
+    <h1><span>We make</span> <span>video ads</span> <span>out of noise</span></h1>
+    <p class="lead">Latentiq is a studio for AI video ads. You approve still frames before anything moves, then sign off each stage up to the final master.</p>
+    <div class="actions">
+      <a class="button" href="contact.html">Start a project</a>
+      <a class="button quiet" href="https://vimeo.com/1185087327" data-reel>Watch the reel</a>
     </div>
+  </div>
+  <p class="small hint">Drag across the picture to break it up.</p>
+</section>
 
-    <section id="home" class="hero-container flux z-20">
-        <div class="hero-frame">
-            <div class="absolute inset-0 bg-gradient-to-b from-dark/20 via-transparent to-dark/40 z-10 pointer-events-none"></div>
-            <div id="hero-video-player"></div>
+<section class="pad" id="work" data-band style="--ground:#2b1d13;--ink:#f7ead7">
+  <div class="split">
+    <h2>Fifteen seconds of cold brew</h2>
+    <p>Brightleaf is a coffee brand we invented, and this is its launch ad. We ran it as a full job, brief to master. Here the finished shots are rebuilt as points in 3D, with the camera moves running live.</p>
+  </div>
+  <div class="work-body">
+    <div data-plate="ad"><img src="assets/stills/shot-1.webp" alt="Low sun over the rooftops, iced coffee on the sill." width="960" height="540"></div>
+    <div class="player">
+      <div class="track">
+        <i></i><i></i><i></i><i></i><i></i>
+        <span class="head"></span>
+        <input type="range" id="scrub" min="0" max="15" step="0.05" value="0" aria-label="Position in the ad">
+      </div>
+      <div class="now">
+        <button class="button quiet play" type="button">Pause</button>
+        <div class="copy"><p class="shot-text"></p><p class="shot-move"></p></div>
+        <span class="clock">0.0 s</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="absolute bottom-8 left-8 z-30 hidden md:block flux delay-700">
-                <p class="font-mono text-brand text-[10px] tracking-widest mb-2 uppercase reveal-text">
-                    <span style="transition-delay: 0.1s">EST. 2026</span>
-                </p>
-                <h3 class="text-5xl font-bold tracking-tighter shimmer-text">Latentiq</h3>
-            </div>
+<section class="process" id="process" data-band style="--ground:#3b3b3b;--ink:#f4f4f4">
+  <div class="stage"><div data-plate="process"><img src="assets/stills/chapel.webp" alt="A ruined chapel in a misty forest, made from a grey Blender block-out" loading="lazy" width="960" height="540"></div></div>
+  <div class="process-text">
+    <ol class="steps">
+      <li>
+        <h2>It starts with a call</h2>
+        <p>Fifteen to twenty minutes on what you sell and who needs to see it. You get a written quote and a brief with a shot list, so you know what each second is for before we make a frame.</p>
+      </li>
+      <li>
+        <h2>We block it out in grey</h2>
+        <p>When a shot needs an exact camera or layout, we build it in Blender first. Grey boxes take minutes to move. This is the cheapest point to change your mind.</p>
+      </li>
+      <li>
+        <h2>You pick the frames</h2>
+        <p>Each shot arrives as a finished still, with up to two options. You choose, send one set of notes, and we revise. Nothing gets animated until you've signed the stills off.</p>
+      </li>
+      <li>
+        <h2>Then it moves</h2>
+        <p>We time the stills to the length of the ad and turn each one into a shot. Logos and lettering go on as graphics in the edit, because AI models still misspell labels.</p>
+      </li>
+    </ol>
+    <p class="small">The chapel is a real Blender block-out and the frame we made from it with 3D2AI, our own add-on.</p>
+  </div>
+</section>
 
-            <button id="hero-fullscreen-toggle" class="absolute top-6 right-6 z-30 glass-panel magnetic border-white/20 rounded-full flex items-center justify-center hover:border-brand transition-all" aria-label="Toggle fullscreen video">
-                <i id="fullscreen-icon" class="ph ph-corners-out text-white text-lg" aria-hidden="true"></i>
-            </button>
-            <button id="hero-audio-toggle" class="absolute bottom-8 right-8 z-30 glass-panel magnetic border-white/20 px-4 py-3 rounded-full flex items-center gap-3 hover:border-brand transition-all" aria-label="Toggle video audio">
-                <div id="visualizer-icon" class="flex items-end gap-1 h-3 w-4 text-white">
-                    <div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div>
-                </div>
-                <span class="font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase" id="audio-status-text">Sound Off</span>
-            </button>
-        </div>
-    </section>
+<section class="reel" id="reel" data-band style="--ground:#140c08;--ink:#fff3e4">
+  <img src="assets/stills/reel.webp" alt="A car kicking up dust on a desert road at sunset, from the Latentiq showreel" loading="lazy" width="1600" height="900">
+  <div>
+    <h2>Showreel 2026</h2>
+    <p>One minute 39 seconds. It loads from Vimeo when you press play.</p>
+    <div class="actions"><a class="button" href="https://vimeo.com/1185087327" data-reel>Play the reel</a></div>
+  </div>
+</section>
 
-    <main class="relative z-30 px-6 md:px-24 mx-auto max-w-[1440px]">
-        
-        <section id="comfy-workflow" class="py-40 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-6 flux">
-                    <span class="text-brand font-mono text-xs mb-4 block reveal-text">PIPELINE_ARCHITECTURE</span>
-                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tighter leading-tight">
-                        <div class="reveal-text"><span>ADAPTIVE</span></div><br/>
-                        <div class="reveal-text"><span class="text-white/20">AI STRATEGY</span></div>
-                    </h2>
-                    <p class="text-white/60 text-xl leading-relaxed mb-8">
-                        Modern production requires a precise balance of speed, security, and high-fidelity output. <strong>Latentiq Studio</strong> orchestrates hybrid pipelines within ComfyUI tailored to specific enterprise requirements.
-                    </p>
-                </div>
-                <div class="lg:col-span-6 flux delay-300">
-                    <div class="glass-panel p-8 rounded-[2rem] border-white/10 aspect-video flex flex-col justify-center items-center">
-                         <div class="flex items-center gap-8 mb-4">
-                                <div class="text-center">
-                                    <div class="w-16 h-16 rounded-xl border border-brand/40 bg-brand/5 flex items-center justify-center mb-2">
-                                        <i class="ph ph-fingerprint text-brand text-2xl" aria-label="Security icon"></i>
-                                    </div>
-                                    <span class="font-mono text-[10px] text-white/30 uppercase">Secure</span>
-                                </div>
-                                <i class="ph ph-arrow-right text-white/20" aria-label="Arrow icon"></i>
-                                <div class="text-center">
-                                    <div class="w-24 h-24 rounded-2xl border border-white/20 flex items-center justify-center mb-2 bg-white/5">
-                                        <i class="ph ph-intersect-three text-brand text-4xl" aria-label="Engine icon"></i>
-                                    </div>
-                                    <span class="font-mono text-[10px] text-white/30 uppercase">Engine</span>
-                                </div>
-                         </div>
-                         <p class="font-mono text-[10px] text-white/20 tracking-[0.2em] uppercase">Latentiq Logic // Open Architecture</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="pad" id="tools" data-band style="--ground:#e4e1dc;--ink:#1d1a17">
+  <div class="tools">
+    <video src="Demo.webm" muted loop playsinline controls preload="none" poster="assets/stills/demo.webp" aria-label="Screen recording of 3D2AI turning a Blender scene into a finished image" width="1920" height="1080"></video>
+    <div>
+      <h2>We build our own tools</h2>
+      <p>3D2AI is our Blender add-on. It turns a blocked-out scene into a finished image without leaving the viewport, and it runs on your own Nvidia card, so nothing gets uploaded.</p>
+      <div class="actions"><a class="button" href="3D2AI.html">See 3D2AI</a><a class="button quiet" href="documentation.html">Read the docs</a></div>
+    </div>
+  </div>
+  <div class="also">
+    <div><h3>ComfyUI pipelines and nodes</h3><p>For teams that want the work in-house, we design the pipeline and write the custom nodes it needs. Some of ours are <a href="https://github.com/FugitiveExpert01/ComfyUI-FEnodes">public on GitHub</a>.</p></div>
+    <div><h3>LoRA training</h3><p>We train small add-on models on your characters, products or locations, so they look the same in every shot.</p></div>
+  </div>
+</section>
 
-        <section id="lora" class="py-20 relative border-t border-white/5">
-            <div class="max-w-4xl mx-auto flux text-center">
-                <span class="text-brand font-mono text-xs mb-4 block reveal-text">PROCESS_01</span>
-                <h2 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-none">
-                    <div class="reveal-text"><span>MODEL</span></div>
-                    <div class="reveal-text"><span class="text-white/20">TRAINING</span></div>
-                </h2>
-                <p class="text-white/50 text-xl leading-relaxed mb-8 mx-auto max-w-2xl">
-                    Precision-tuned LoRA models maintain proprietary asset security while ensuring brand consistency across all production stages. We specialize in deep-weight character and environment training.
-                </p>
-                <div class="inline-flex items-center gap-4 text-brand glass-panel px-6 py-4 rounded-2xl border-brand/20">
-                    <i class="ph-fill ph-shield-check text-2xl"></i>
-                    <span class="font-mono text-sm uppercase tracking-wider">Proprietary Training Weights</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="tools" class="py-40 border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-                <div class="lg:col-span-5 flux">
-                    <span class="text-brand font-mono text-xs mb-4 block reveal-text">BESPOKE_ENGINEERING</span>
-                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tighter leading-none">
-                        <div class="reveal-text"><span>CUSTOM</span></div><br/>
-                        <div class="reveal-text"><span class="text-white/20">TOOLING</span></div>
-                    </h2>
-                    <p class="text-white/50 text-xl leading-relaxed mb-10">
-                        Development of proprietary ComfyUI nodes solves complex pipeline bottlenecks, offering a distinct technical edge.
-                    </p>
-                    <a href="https://github.com/FugitiveExpert01/ComfyUI-FEnodes" target="_blank" class="group magnetic inline-flex items-center gap-4 px-8 py-5 bg-white text-black font-black rounded-full overflow-hidden transition-all hover:bg-brand hover:text-white">
-                        <i class="ph ph-github-logo text-2xl relative z-10"></i>
-                        <span class="relative z-10 uppercase tracking-tight">Access Node Library</span>
-                    </a>
-                </div>
-                <div class="lg:col-span-7 flux delay-300">
-                    <div class="glass-panel rounded-2xl border-white/10 overflow-hidden bg-[#08080a] p-6 font-mono text-sm">
-<pre><code><span class="text-brand">class</span> LatentiqWeightLoader:
-    <span class="text-brand">def</span> load_optimized(<span class="text-white/40">self</span>, model_path):
-        <span class="text-brand">return</span> (<span class="text-white/40">self</span>.apply_vram_patch(path),)</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="py-40 border-t border-white/5">
-            <div class="max-w-3xl mx-auto flux">
-                <h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-10 uppercase shimmer-text">Where Latent Space Meets Logic</h2>
-                <div class="space-y-6 text-white/60 text-lg leading-relaxed">
-                    <p>Founded in 2026, <strong>Latentiq</strong> is a Creative Technology Studio dedicated to the architecture of cinematic AI. We bridge the gap between raw generative potential and professional production standards, treating the latent space as a physical set that requires precision, lighting, and technical craft.</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
-                        <div class="border-l-2 border-brand/30 pl-4">
-                            <h4 class="text-white font-bold mb-2">Hybrid Intelligence</h4>
-                            <p class="text-sm">Orchestrating complex pipelines using ComfyUI and industry-leading motion engines.</p>
-                        </div>
-                        <div class="border-l-2 border-brand/30 pl-4">
-                            <h4 class="text-white font-bold mb-2">Production Foundations</h4>
-                            <p class="text-sm">Grounding AI workflows in traditional 3D principles—lighting, composition, and physics.</p>
-                        </div>
-                        <div class="border-l-2 border-brand/30 pl-4">
-                            <h4 class="text-white font-bold mb-2">Data Sovereignty</h4>
-                            <p class="text-sm">Training proprietary LoRA models for absolute brand consistency and IP security.</p>
-                        </div>
-                        <div class="border-l-2 border-brand/30 pl-4">
-                            <h4 class="text-white font-bold mb-2">Bespoke Tooling</h4>
-                            <p class="text-sm">Developing custom Python-based nodes to solve specific production bottlenecks.</p>
-                        </div>
-                    </div>
-
-                    <p>We provide the technical edge and creative assurance needed to scale high-stakes visions. From enterprise training to cinematic execution, welcome to the next layer of the craft.</p>
-                </div>
-                
-                <div class="mt-24 flex flex-col items-center">
-                    <div class="cta-wave mb-8 text-center">
-                        <span class="wave-text shimmer-text text-5xl md:text-6xl font-black font-sans">LET'S CREATE.</span>
-                    </div>
-                    <a href="contact.html" class="px-12 py-5 rounded-full bg-brand magnetic text-white hover:shadow-[0_0_40px_rgba(255, 74, 178, 0.4)] transition-all font-bold text-xl">Inquire Today</a>
-                    <footer class="mt-20 opacity-20 font-mono text-xs tracking-widest uppercase">
-                        Latentiq Studio &copy; 2026 // Creative Technology Studio
-                    </footer>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script src="https://www.youtube.com/iframe_api" defer></script>
-    <script type="module" src="js/script.js"></script>
+<section class="end" id="contact" data-band style="--ground:#ff4ab2;--ink:#1a0a14">
+  <div class="split">
+    <h2>Tell us what you're selling</h2>
+    <div>
+      <p>Send the product, the length you have in mind and the date it needs to go live. We'll come back with times for a short call.</p>
+      <div class="actions"><a class="button" href="contact.html">Write a brief</a></div>
+    </div>
+  </div>
+  <div class="markbox"><b aria-hidden="true">Latentiq</b><div data-plate="mark"></div></div>
+</section>
+</main>
+<footer data-band style="--ground:#ff4ab2;--ink:#1a0a14">
+  <span>&copy; 2026 Latentiq Studio</span>
+  <ul>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://www.linkedin.com/company/121553961">LinkedIn</a></li>
+    <li><a href="https://vimeo.com/1185087327">Vimeo</a></li>
+    <li><a href="3D2AI.html">3D2AI</a></li>
+    <li><a href="documentation.html">3D2AI docs</a></li>
+    <li><a href="https://github.com/FugitiveExpert01/ComfyUI-FEnodes">GitHub</a></li>
+  </ul>
+  <p class="small"><span id="engine-credit"></span> This site sets no cookies and runs no analytics.</p>
+</footer>
+<dialog id="reel-player" aria-label="Showreel"><div class="frame"></div><form method="dialog"><button class="button" autofocus>Close</button></form></dialog>
+<script type="module" src="js/site.js"></script>
 </body>
 </html>

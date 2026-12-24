@@ -1,0 +1,42 @@
+/* 3D2AI documentation. Loaded after site.css. */
+.docs { --panel: #fff; }
+.docs-top { padding: 130px var(--gutter) 40px; }
+.docs-top .lead { margin-top: 1.2rem; }
+.docs h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); }
+.docs-grid { display: grid; grid-template-columns: 230px minmax(0, 800px); gap: 40px clamp(32px, 6vw, 100px); padding: 0 var(--gutter) 90px; }
+.docs-grid > nav { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; }
+.docs-grid > nav ul { list-style: none; padding: 0; }
+.docs-grid > nav a { display: block; padding: 6px 0; text-decoration: none; line-height: 1.3; }
+.docs-grid > nav a:hover { text-decoration: underline; }
+.docs article section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.docs article h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 1.2rem; scroll-margin-top: 90px; }
+.docs article h3 { margin: 2.2rem 0 .7rem; }
+.docs article p + p, .docs article ul + p, .docs article p + ul { margin-top: .9rem; }
+.docs code, .docs pre { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: .88em; }
+.docs code { background: #0000000f; border-radius: 3px; padding: .1em .3em; overflow-wrap: anywhere; }
+.docs pre { background: #1d1a17; color: #f3efe9; padding: 18px; border-radius: 6px; overflow-x: auto; }
+.docs pre code { background: none; padding: 0; overflow-wrap: normal; }
+.content-list, .docs ul.content-list { padding-left: 1.2em; display: grid; gap: .5rem; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; background: var(--panel); border-radius: 6px; }
+.docs table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.docs th, .docs td { text-align: left; vertical-align: top; padding: 11px 16px; border-bottom: 1px solid #0000001a; min-width: 130px; }
+.docs tr:last-child td { border-bottom: 0; }
+.callout, .install-card, .faq-item, .diagram { background: var(--panel); border-radius: 6px; padding: 18px 20px; margin-top: 12px; }
+.callout p { margin-top: .3rem; }
+.install-card { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; }
+.install-num { font-weight: 760; font-size: 1.2rem; }
+.faq-item summary { cursor: pointer; font-weight: 680; padding: 4px 0; }
+.faq-item p { margin-top: .7rem; }
+.diagram { display: grid; gap: 6px; justify-items: start; }
+.diagram-node { font-weight: 660; border: 1.5px solid currentColor; border-radius: 5px; padding: 7px 13px; }
+.diagram-arrow { display: flex; align-items: center; gap: 12px; padding-left: 20px; color: var(--soft); }
+.diagram-arrow-line { width: 2px; height: 26px; background: currentColor; }
+.diagram-branch { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; justify-items: start; padding-left: 20px; border-left: 2px solid var(--line); }
+.diagram-label, .diagram-meta { color: var(--soft); }
+@media (max-width: 900px) {
+  .docs-grid { grid-template-columns: minmax(0, 1fr); }
+  .docs-grid > nav { position: static; max-height: none; }
+  .docs-grid > nav ul { columns: 2; }
+  .diagram-branch { grid-template-columns: minmax(0, 1fr); }
+  .diagram-branch .diagram-node { overflow-wrap: anywhere; }
+}
